@@ -1,0 +1,334 @@
+/* ==========================
+   VARIABLES
+========================== */
+
+:root{
+    --fondo:#0f1115;
+    --cuaderno:#fdfcf8;
+    --linea:#d7dbe2;
+    --margen:#c94141;
+
+    --texto:#232323;
+
+    --acento:#1d4ed8;
+    --acento-hover:#1e40af;
+
+    --correcto:#22c55e;
+    --incorrecto:#ef4444;
+
+    --radio:18px;
+    --sombra:
+        0 15px 35px rgba(0,0,0,.25);
+}
+
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at top,#1b2430,#0f1115);
+    font-family:
+        "Segoe UI",
+        sans-serif;
+
+    padding:40px 20px;
+}
+
+/* ==========================
+   CONTENEDOR
+========================== */
+
+.notebook-container{
+    display:flex;
+    justify-content:center;
+}
+
+/* ==========================
+   HOJA DE CUADERNO
+========================== */
+
+.notebook-page{
+    width:min(100%,1100px);
+
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 34px,
+            var(--linea) 35px
+        ),
+        var(--cuaderno);
+
+    border-radius:24px;
+
+    padding:50px;
+
+    box-shadow:var(--sombra);
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.notebook-page::before{
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:80px;
+
+    width:2px;
+    height:100%;
+
+    background:var(--margen);
+}
+
+/* ==========================
+   TITULO
+========================== */
+
+.notebook-title{
+    text-align:center;
+
+    font-size:2.2rem;
+
+    color:var(--texto);
+
+    margin-bottom:40px;
+
+    font-weight:800;
+}
+
+/* ==========================
+   BLOQUES
+========================== */
+
+.bloque{
+    margin-bottom:30px;
+
+    padding:20px;
+
+    border-radius:18px;
+
+    background:
+        rgba(255,255,255,.65);
+
+    backdrop-filter:blur(8px);
+
+    border:1px solid rgba(0,0,0,.05);
+
+    transition:.25s;
+}
+
+.bloque:hover{
+    transform:translateY(-2px);
+}
+
+/* ==========================
+   PREGUNTAS
+========================== */
+
+.pregunta{
+    background:#fff;
+
+    border:2px dashed #a8a8a8;
+
+    border-radius:14px;
+
+    padding:18px;
+
+    font-weight:700;
+
+    color:#222;
+
+    cursor:grab;
+
+    margin-bottom:15px;
+
+    transition:.25s;
+}
+
+.pregunta:hover{
+    border-color:var(--acento);
+}
+
+.pregunta.dragging{
+    opacity:.6;
+    transform:scale(.97);
+}
+
+/* ==========================
+   RESPUESTAS
+========================== */
+
+.respuestas-grupo{
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(220px,1fr));
+
+    gap:12px;
+}
+
+.respuesta{
+    background:white;
+
+    border:2px solid #d9d9d9;
+
+    border-radius:12px;
+
+    padding:14px;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    font-weight:600;
+}
+
+.respuesta:hover{
+    border-color:var(--acento);
+    transform:translateY(-2px);
+}
+
+.respuesta.drag-over{
+    border-color:var(--acento);
+    background:#dbeafe;
+}
+
+.respuesta.correcta{
+    background:#dcfce7;
+    border-color:var(--correcto);
+}
+
+.respuesta.incorrecta{
+    background:#fee2e2;
+    border-color:var(--incorrecto);
+}
+
+/* ==========================
+   BOTONES
+========================== */
+
+.action-zone{
+    margin-top:40px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:15px;
+}
+
+.notebook-btn{
+    border:none;
+
+    background:var(--acento);
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:700;
+
+    padding:14px 30px;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.notebook-btn:hover{
+    background:var(--acento-hover);
+    transform:translateY(-2px);
+}
+
+.notebook-btn:active{
+    transform:scale(.98);
+}
+
+/* ==========================
+   RESULTADO
+========================== */
+
+.resultado-nota{
+    min-height:40px;
+
+    font-size:1.3rem;
+
+    font-weight:800;
+
+    text-align:center;
+
+    color:#222;
+}
+
+/* ==========================
+   VOLVER
+========================== */
+
+body > div:last-of-type{
+    display:flex;
+    justify-content:center;
+    margin-top:20px;
+}
+
+/* ==========================
+   SCROLLBAR
+========================== */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#15171c;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#4b5563;
+    border-radius:999px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#6b7280;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width:768px){
+
+    .notebook-page{
+        padding:25px;
+    }
+
+    .notebook-page::before{
+        left:45px;
+    }
+
+    .notebook-title{
+        font-size:1.7rem;
+    }
+
+    .pregunta{
+        font-size:.95rem;
+    }
+
+    .respuesta{
+        font-size:.9rem;
+    }
+}
